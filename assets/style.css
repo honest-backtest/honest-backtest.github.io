@@ -1,0 +1,100 @@
+/* The Honest Backtest — site styles. Navy and amber, as on the book covers. */
+:root{
+  --ink:#0d1822; --ink-2:#12202e; --grid:#16283a; --grid-2:#1d3448;
+  --amber:#e6a53a; --amber-dark:#c98a22; --cream:#f1e9dc; --silver:#cfd4da; --muted:#9aa6b4;
+  --paper:#f7f4ee; --text:#1c2430; --text-2:#4a5563; --rule:#e2ddd2;
+  --serif:'Source Serif 4',Georgia,serif; --display:'Playfair Display',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--serif);font-size:19px;line-height:1.6;color:var(--text);background:var(--paper)}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* header */
+.top{background:var(--ink);color:var(--cream);border-bottom:1px solid var(--grid-2)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
+.brand{font-family:var(--sans);font-weight:600;letter-spacing:.22em;font-size:13px;text-transform:uppercase;color:var(--amber);text-decoration:none}
+.nav{display:flex;gap:22px;flex-wrap:wrap}
+.nav a{font-family:var(--sans);font-size:14px;color:var(--silver);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a[aria-current=page]{color:var(--cream);border-bottom-color:var(--amber)}
+
+/* dark blueprint band */
+.band{background-color:var(--ink);color:var(--cream);
+  background-image:linear-gradient(var(--grid-2) 1px,transparent 1px),linear-gradient(90deg,var(--grid-2) 1px,transparent 1px),
+    linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:96px 96px,96px 96px,24px 24px,24px 24px}
+.hero{padding:88px 0 80px}
+.kicker{font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--amber)}
+.rule{width:72px;height:2px;background:var(--amber);margin:16px 0 26px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-.01em;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p.lead{font-size:clamp(19px,2.2vw,22px);color:var(--silver);max-width:40em;margin-top:24px}
+.hero .books{display:flex;gap:28px;margin-top:48px;flex-wrap:wrap}
+.hero .books a{display:block;width:min(220px,42vw);transition:transform .2s}
+.hero .books a:hover{transform:translateY(-4px)}
+.cover{border-radius:2px 5px 5px 2px;box-shadow:14px 22px 40px rgba(0,0,0,.5),0 0 0 1px rgba(230,165,58,.15)}
+
+/* sections */
+section{padding:72px 0}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,38px);line-height:1.15;margin-bottom:18px}
+h3{font-family:var(--sans);font-weight:600;font-size:20px;margin:28px 0 8px}
+p+p{margin-top:14px}
+.muted{color:var(--text-2)}
+.small{font-size:15px}
+
+/* book cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px}
+.card{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:start}
+.card h3{margin-top:0;font-family:var(--display);font-size:24px;line-height:1.2}
+.card .tag{font-family:var(--sans);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber-dark);font-weight:600}
+@media (max-width:520px){.card{grid-template-columns:110px 1fr;gap:18px}}
+
+/* buttons */
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn{font-family:var(--sans);font-weight:600;font-size:15px;text-decoration:none;padding:11px 18px;border-radius:6px;display:inline-block;border:2px solid var(--amber);color:var(--ink);background:var(--amber)}
+.btn:hover{background:var(--amber-dark);border-color:var(--amber-dark)}
+.btn.ghost{background:transparent;color:inherit}
+.band .btn.ghost{color:var(--cream)}
+.btn.ghost:hover{background:rgba(230,165,58,.12)}
+
+/* book page */
+.book-hero{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:56px;align-items:start}
+@media (max-width:760px){.book-hero{grid-template-columns:1fr;gap:32px}.book-hero .cover-col{max-width:260px}}
+.book-hero h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,4.6vw,52px);line-height:1.06}
+.book-hero .subtitle{font-style:italic;color:var(--silver);font-size:22px;margin-top:12px}
+.facts{font-family:var(--sans);font-size:14px;color:var(--muted);margin-top:22px;line-height:1.9}
+.list{list-style:none;margin-top:12px}
+.list li{position:relative;padding-left:26px;margin:10px 0}
+.list li:before{content:"";position:absolute;left:4px;top:.7em;width:9px;height:9px;border-radius:50%;background:var(--amber)}
+.callout{border-left:3px solid var(--amber);background:#fff;padding:18px 22px;margin-top:28px;border-radius:0 6px 6px 0}
+.callout strong{font-family:var(--sans);font-size:15px;letter-spacing:.04em}
+
+/* about */
+.about{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:start}
+.about img{border-radius:50%;width:200px;height:200px;object-fit:cover}
+@media (max-width:640px){.about{grid-template-columns:1fr}.about img{width:150px;height:150px}}
+
+/* newsletter */
+.signup{max-width:640px}
+.signup form{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.signup input[type=email]{flex:1 1 240px;font:inherit;font-size:17px;padding:11px 14px;border-radius:6px;border:1px solid var(--grid-2);background:var(--ink-2);color:var(--cream)}
+
+/* footer */
+.foot{background:var(--ink);color:var(--muted);font-family:var(--sans);font-size:14px;padding:40px 0}
+.foot .wrap{display:grid;gap:14px}
+.foot a{color:var(--silver)}
+.foot .links{display:flex;gap:20px;flex-wrap:wrap}
+.disclaimer{max-width:60em;line-height:1.6}
+
+.hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}
+.hero-grid .books{margin-top:0;justify-content:flex-end}
+.hero-grid .books a{width:min(200px,40vw)}
+.hero-grid .books a:last-child{margin-top:48px}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-grid .books{justify-content:flex-start;margin-top:8px}.hero-grid .books a:last-child{margin-top:0}}
+
+@media (max-width:560px){.top .wrap{min-height:58px;padding-top:10px;padding-bottom:10px}.nav{gap:16px}
+  .book-hero .cover-col{max-width:180px}.hero{padding:56px 0}section{padding:52px 0}}
+.band .muted{color:var(--muted)}
